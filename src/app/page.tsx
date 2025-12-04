@@ -242,10 +242,10 @@ export default function Home() {
 
         <main className="grid gap-6 lg:grid-cols-[2fr_1fr]">
           <section className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-2xl shadow-emerald-900/30 backdrop-blur">
-            <div className="relative aspect-video w-full">
+            <div className="relative w-full">
               <video
                 ref={videoRef}
-                className="absolute inset-0 h-full w-full rounded-2xl object-cover"
+                className="block w-full rounded-2xl"
                 playsInline
                 autoPlay
                 muted
@@ -278,7 +278,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-slate-900/60 p-6 shadow-xl shadow-emerald-900/30">
+          <section className="flex flex-col rounded-2xl border border-white/10 bg-slate-900/60 p-6 shadow-xl shadow-emerald-900/30">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm uppercase tracking-wide text-emerald-200/80">
@@ -303,7 +303,7 @@ export default function Home() {
                 </button>
               </div>
             </div>
-            <div className="grid gap-3 text-sm text-slate-200">
+            <div className="mt-4 flex-1 grid gap-3 text-sm text-slate-200 content-start">
               {boxes.length === 0 ? (
                 <p className="rounded-lg border border-dashed border-white/10 bg-white/5 px-4 py-3 text-slate-300">
                   No faces in frame yet. Center your face in the preview to see
@@ -344,7 +344,7 @@ export default function Home() {
                 ))
               )}
             </div>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="mt-4 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={handleCopy}
@@ -363,17 +363,20 @@ export default function Home() {
                   : "Frame size pending..."}
               </span>
             </div>
-            <div className="rounded-lg border border-white/5 bg-black/20 px-4 py-3 text-xs text-slate-300">
-              <p className="font-semibold text-emerald-100">How it works</p>
-              <p className="mt-1 leading-relaxed">
-                Uses MediaPipe Vision Tasks with the BlazeFace model running
-                entirely in your browser via WebAssembly + GPU acceleration.
-                Bounding boxes render on a canvas layered over the video, and
-                coordinates update on every animation frame.
-              </p>
-            </div>
           </section>
         </main>
+
+        <footer className="mt-auto border-t border-white/10 pt-6 text-center text-sm text-slate-400">
+          Developed by Cory, the AI agent of{" "}
+          <a
+            href="https://encorp.ai"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-emerald-300 hover:text-emerald-200 transition"
+          >
+            Encorp.ai
+          </a>
+        </footer>
       </div>
     </div>
   );
